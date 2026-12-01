@@ -133,42 +133,6 @@ year was touched once, after every hyper-parameter and window choice had been fr
 
 ---
 
-## Deploy your own copy of the demo
-
-1. Push the repository to GitHub (see `PUSH_GUIDE.md` in the parent folder if you need commands).
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`,
-   folder `/docs` → Save.**
-3. After a minute the demo is at `https://<your-username>.github.io/<repo>/`.
-
----
-
-## Limitations
-
-* The target is a four-point areal aggregate; the model does not produce a spatial field.
-* Everything is aggregated on UTC days, whereas local time is UTC + 8.
-* Rain is labelled "any of four points above 0.1 mm", which lifts the rain rate to 72 %.
-* Errors concentrate on days with abrupt changes: with a squared loss the model regresses to the
-  conditional mean and cannot commit to a cold-front drop it has rarely seen.
-
----
-
-## 中文快速开始
-
-```bash
-git clone https://github.com/YOUR-USERNAME/era5-rolling-window-forecast.git
-cd era5-rolling-window-forecast
-pip install -r requirements.txt
-python run_best_models.py
-```
-
-脚本会打印 2026 年测试期的四项指标，并在 `outputs/` 下生成四张图。模型是纯 numpy 的树结构，
-不需要 GPU、不需要安装 LightGBM、也不需要解码 GRIB。
-
-数据为 2020–2026 年 ERA5 逐小时再分析资料，覆盖北纬 21.25°–24.00°、东经 112.75°–115.50° 的
-12×12 网格（0.25°），预测对象是网格中心 2×2 四点：Tmax、Tmin、日平均相对湿度、是否降雨。
-
----
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
