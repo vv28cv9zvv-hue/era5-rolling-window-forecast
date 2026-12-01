@@ -44,7 +44,7 @@ and writes four figures into `outputs/`:
 
 ## Live demo
 
-**https://YOUR-USERNAME.github.io/era5-rolling-window-forecast/**
+**https://vv28cv9zvv-hue.github.io/era5-rolling-window-forecast/**
 
 [![demo](docs/preview.png)](https://YOUR-USERNAME.github.io/era5-rolling-window-forecast/)
 
